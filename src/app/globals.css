@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "../styles/grain.css";
+
+:root {
+  --navy-void: #040f20;
+  --navy-primary: #071a35;
+  --navy-elevated: #0b2347;
+  --navy-border: rgba(245, 248, 255, 0.1);
+  --white-primary: #f5f8ff;
+  --white-muted: rgba(245, 248, 255, 0.68);
+  --white-subtle: rgba(245, 248, 255, 0.42);
+  --cyan-accent: #36d6e7;
+  --cyan-glow: rgba(54, 214, 231, 0.18);
+  --cyan-soft: rgba(54, 214, 231, 0.08);
+}
+
+@theme inline {
+  --color-navy-void: var(--navy-void);
+  --color-navy-primary: var(--navy-primary);
+  --color-navy-elevated: var(--navy-elevated);
+  --color-ice: var(--white-primary);
+  --color-cyan: var(--cyan-accent);
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-display: var(--font-sora), "Sora", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--navy-primary);
+  color: var(--white-primary);
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--navy-primary);
+  color: var(--white-primary);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--cyan-accent);
+  color: var(--navy-void);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-accent);
+  outline-offset: 3px;
+}
+
+.font-heading {
+  font-family: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-sora), "Sora", system-ui, sans-serif;
+}
+
+/* Thin architectural scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--navy-void);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(54, 214, 231, 0.35);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(54, 214, 231, 0.65);
+}
