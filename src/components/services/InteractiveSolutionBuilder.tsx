@@ -7,6 +7,7 @@ import { Line } from "@react-three/drei";
 import * as THREE from "three";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -152,6 +153,7 @@ export function InteractiveSolutionBuilder() {
     "crm",
   ]);
   const [isVisible, setIsVisible] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -200,7 +202,7 @@ export function InteractiveSolutionBuilder() {
                 Select Capabilities ({selectedIds.length} active)
               </p>
 
-              <div className="mt-5 grid grid-cols-2 gap-3">
+              <div className="mt-5 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2">
                 {BUILDER_OPTIONS.map((opt) => {
                   const active = selectedIds.includes(opt.id);
                   return (
@@ -260,7 +262,7 @@ export function InteractiveSolutionBuilder() {
           </div>
 
           {/* Live 3D Ecosystem Visualization */}
-          <div className="relative h-[400px] overflow-hidden border border-[#36D6E7]/28 bg-[#071A35]/45 md:h-[480px] lg:col-span-7">
+          <div className="relative h-[300px] overflow-hidden border border-[#36D6E7]/28 bg-[#071A35]/45 sm:h-[400px] md:h-[480px] lg:col-span-7">
             <div
               aria-hidden="true"
               className="hairline-grid pointer-events-none absolute inset-0 opacity-35"
@@ -272,9 +274,9 @@ export function InteractiveSolutionBuilder() {
             {!reduced ? (
               <Canvas
                 frameloop={isVisible ? "always" : "never"}
-                dpr={[1, 1.75]}
-                camera={{ position: [0, 0, 6.1], fov: 44 }}
-                className="h-full w-full"
+                dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+                camera={{ position: [0, 0, isMobile ? 7.2 : 6.1], fov: 44 }}
+                className="h-full w-full touch-pan-y"
               >
                 <ambientLight intensity={0.45} color="#F5F8FF" />
                 <pointLight position={[3, 3, 4]} intensity={5} color="#36D6E7" />

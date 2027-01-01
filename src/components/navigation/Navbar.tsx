@@ -34,8 +34,13 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && open) setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
 
@@ -49,14 +54,14 @@ export function Navbar() {
             : "border-b border-transparent bg-transparent py-6"
         )}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 md:px-12 lg:px-16">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 md:px-12 lg:px-16">
           <Link
             href="/"
-            className="group inline-flex items-center gap-3 focus-visible:outline-none"
+            className="group inline-flex min-w-0 items-center gap-2.5 focus-visible:outline-none sm:gap-3"
             aria-label="GROMIGHTY Home"
           >
-            <GromightyMark className="transition-transform duration-300 group-hover:scale-105" />
-            <span className="font-display text-[15px] font-semibold tracking-[0.22em] text-[#F5F8FF]">
+            <GromightyMark className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9" />
+            <span className="font-display truncate text-[13px] font-semibold tracking-[0.16em] text-[#F5F8FF] sm:text-[15px] sm:tracking-[0.22em]">
               {SITE.name}
             </span>
           </Link>

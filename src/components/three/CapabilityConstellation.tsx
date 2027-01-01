@@ -8,6 +8,7 @@ import * as THREE from "three";
 import { ArrowUpRight } from "lucide-react";
 import { SERVICE_3D_ITEMS, type Service3DItem } from "@/data/services3d";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -139,6 +140,7 @@ export function CapabilityConstellation() {
   const [selectedId, setSelectedId] = useState<string>(SERVICE_3D_ITEMS[0].id);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
@@ -171,7 +173,7 @@ export function CapabilityConstellation() {
 
         <div className="mt-14 grid gap-8 lg:grid-cols-12">
           {/* Interactive 3D Constellation Stage */}
-          <div className="relative h-[440px] overflow-hidden border border-[#36D6E7]/28 bg-[#040F20] md:h-[520px] lg:col-span-8">
+          <div className="relative h-[320px] overflow-hidden border border-[#36D6E7]/28 bg-[#040F20] sm:h-[420px] md:h-[520px] lg:col-span-8">
             <div
               aria-hidden="true"
               className="cyan-radial-glow pointer-events-none absolute inset-0 m-auto h-[500px] w-[500px] opacity-60"
@@ -179,9 +181,9 @@ export function CapabilityConstellation() {
             {!reduced ? (
               <Canvas
                 frameloop={isVisible ? "always" : "never"}
-                dpr={[1, 1.75]}
-                camera={{ position: [0, 0.9, 6.4], fov: 44 }}
-                className="h-full w-full cursor-pointer"
+                dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+                camera={{ position: [0, 0.9, isMobile ? 7.6 : 6.4], fov: 44 }}
+                className="h-full w-full cursor-pointer touch-pan-y"
               >
                 <ambientLight intensity={0.4} color="#F5F8FF" />
                 <pointLight position={[0, 4, 4]} intensity={5} color="#36D6E7" />
@@ -217,7 +219,7 @@ export function CapabilityConstellation() {
                 {focused.description}
               </p>
 
-              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-[#F5F8FF]/10 pt-5">
+              <div className="mt-6 grid grid-cols-2 gap-2 border-t border-[#F5F8FF]/10 pt-5 min-[420px]:grid-cols-3">
                 {SERVICE_3D_ITEMS.map((item) => {
                   const active = item.id === focused.id;
                   return (
@@ -228,7 +230,7 @@ export function CapabilityConstellation() {
                       onMouseEnter={() => setHoveredId(item.id)}
                       onMouseLeave={() => setHoveredId(null)}
                       className={cn(
-                        "border px-2 py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors",
+                        "min-h-[42px] border px-2.5 py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors",
                         active
                           ? "border-[#36D6E7] bg-[#36D6E7]/15 text-[#36D6E7]"
                           : "border-[#F5F8FF]/12 text-[#F5F8FF]/58 hover:border-[#36D6E7]/50 hover:text-[#F5F8FF]"

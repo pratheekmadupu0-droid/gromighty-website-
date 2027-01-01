@@ -119,7 +119,7 @@ export function EnquiryForm({
   };
 
   const inputClass =
-    "w-full border border-[#F5F8FF]/16 bg-[#040F20]/70 px-4 py-3.5 text-[14px] text-[#F5F8FF] placeholder:text-[#F5F8FF]/35 transition-colors focus:border-[#36D6E7] focus:outline-none";
+    "w-full border border-[#F5F8FF]/16 bg-[#040F20]/70 px-4 py-3.5 text-[16px] text-[#F5F8FF] placeholder:text-[#F5F8FF]/35 transition-colors focus:border-[#36D6E7] focus:outline-none sm:text-[14px]";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
@@ -134,6 +134,7 @@ export function EnquiryForm({
           <input
             id="fullName"
             type="text"
+            autoComplete="name"
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
@@ -152,6 +153,7 @@ export function EnquiryForm({
           <input
             id="businessName"
             type="text"
+            autoComplete="organization"
             required
             value={businessName}
             onChange={(e) => setBusinessName(e.target.value)}
@@ -172,6 +174,8 @@ export function EnquiryForm({
           <input
             id="email"
             type="email"
+            autoComplete="email"
+            inputMode="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -190,6 +194,8 @@ export function EnquiryForm({
           <input
             id="phone"
             type="tel"
+            autoComplete="tel"
+            inputMode="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -265,7 +271,7 @@ export function EnquiryForm({
                 onClick={() => toggleService(service)}
                 aria-pressed={active}
                 className={cn(
-                  "border px-3.5 py-2 text-[12px] transition-all duration-200",
+                  "min-h-[40px] border px-3.5 py-2 text-[12px] transition-all duration-200",
                   active
                     ? "border-[#36D6E7] bg-[#36D6E7]/15 text-[#F5F8FF]"
                     : "border-[#F5F8FF]/14 bg-transparent text-[#F5F8FF]/62 hover:border-[#F5F8FF]/32 hover:text-[#F5F8FF]"

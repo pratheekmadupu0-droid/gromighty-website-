@@ -22,8 +22,11 @@ function OrbitalPrism({ isMobile, scrollProgress }: OrbitalCoreProps) {
     const t = state.clock.getElapsedTime();
 
     if (groupRef.current) {
-      const targetX = (isMobile ? 0 : 1.85) + pointer.x * 0.28;
-      const targetY = pointer.y * 0.18 - scrollProgress * 0.9;
+      const targetX = (isMobile ? 0 : 1.85) + pointer.x * (isMobile ? 0.14 : 0.28);
+      const targetY =
+        (isMobile ? 1.55 : 0) +
+        pointer.y * (isMobile ? 0.1 : 0.18) -
+        scrollProgress * (isMobile ? 0.45 : 0.9);
       groupRef.current.position.x = THREE.MathUtils.lerp(
         groupRef.current.position.x,
         targetX,
@@ -58,11 +61,15 @@ function OrbitalPrism({ isMobile, scrollProgress }: OrbitalCoreProps) {
     }
   });
 
-  const scale = isMobile ? 0.86 : 1.15;
+  const scale = isMobile ? 0.72 : 1.15;
 
   return (
-    <Float speed={1.25} rotationIntensity={0.18} floatIntensity={0.4}>
-      <group ref={groupRef} scale={scale} position={[isMobile ? 0 : 1.85, 0, 0]}>
+    <Float speed={1.25} rotationIntensity={0.18} floatIntensity={0.35}>
+      <group
+        ref={groupRef}
+        scale={scale}
+        position={[isMobile ? 0 : 1.85, isMobile ? 1.55 : 0, 0]}
+      >
         {/* Outer brushed midnight-navy metallic geodesic shell */}
         <mesh>
           <icosahedronGeometry args={[1.38, 1]} />
@@ -194,10 +201,10 @@ export default function HeroScene({
   return (
     <Canvas
       frameloop={isActive ? "always" : "never"}
-      dpr={[1, 1.75]}
-      camera={{ position: [0, 0, isMobile ? 7.8 : 6.4], fov: 42 }}
+      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+      camera={{ position: [0, 0, isMobile ? 8.6 : 6.4], fov: 42 }}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
         powerPreference: "high-performance",
       }}
@@ -253,7 +260,7 @@ export default function HeroScene({
       </Environment>
 
       <OrbitalPrism isMobile={isMobile} scrollProgress={scrollProgress} />
-      <ParticleField count={isMobile ? 90 : 210} />
+      <ParticleField count={isMobile ? 55 : 200} />
     </Canvas>
   );
 }

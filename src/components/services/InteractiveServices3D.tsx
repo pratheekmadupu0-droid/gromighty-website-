@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, MousePointerClick } from "lucide-react";
 import { SERVICE_3D_ITEMS } from "@/data/services3d";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
 
@@ -30,6 +31,7 @@ export function InteractiveServices3D() {
   const [isVisible, setIsVisible] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [lastInteraction, setLastInteraction] = useState<string | null>(null);
+  const isMobile = useMediaQuery("(max-width: 767px)");
   const reduced = usePrefersReducedMotion();
 
   const current = SERVICE_3D_ITEMS[activeIndex];
@@ -72,7 +74,7 @@ export function InteractiveServices3D() {
             description="An automated showcase cycling through all nine interactive 3D capability systems. Hover the stage to pause and inspect, or click directly on any 3D object."
           />
 
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
             <div className="flex items-center gap-1.5" aria-hidden="true">
               {SERVICE_3D_ITEMS.map((item, idx) => (
                 <span
@@ -118,7 +120,7 @@ export function InteractiveServices3D() {
           onMouseLeave={() => setIsPaused(false)}
           className="mt-8 grid items-stretch gap-8 lg:grid-cols-12"
         >
-          <div className="relative h-[380px] overflow-hidden border border-[#36D6E7]/28 bg-[#071A35]/55 md:h-[490px] lg:col-span-7">
+          <div className="relative h-[300px] overflow-hidden border border-[#36D6E7]/28 bg-[#071A35]/55 sm:h-[380px] md:h-[490px] lg:col-span-7">
             <div
               aria-hidden="true"
               className="hairline-grid pointer-events-none absolute inset-0 opacity-35"
@@ -133,6 +135,7 @@ export function InteractiveServices3D() {
                 <Service3DScene
                   activeId={current.id}
                   isActive={isVisible}
+                  isMobile={isMobile}
                   onInteract={(label) => setLastInteraction(label)}
                 />
               </div>

@@ -17,6 +17,7 @@ import BusinessProfile3DObject from "./BusinessProfile3DObject";
 interface Service3DSceneProps {
   activeId: Service3DId;
   isActive: boolean;
+  isMobile?: boolean;
   onInteract?: (label: string) => void;
 }
 
@@ -52,19 +53,20 @@ function ActiveObject({
 export default function Service3DScene({
   activeId,
   isActive,
+  isMobile = false,
   onInteract,
 }: Service3DSceneProps) {
   return (
     <Canvas
       frameloop={isActive ? "always" : "never"}
-      dpr={[1, 1.75]}
-      camera={{ position: [0, 0.25, 5.4], fov: 40 }}
+      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+      camera={{ position: [0, 0.2, isMobile ? 6.4 : 5.4], fov: 40 }}
       gl={{
-        antialias: true,
+        antialias: !isMobile,
         alpha: true,
         powerPreference: "high-performance",
       }}
-      className="h-full w-full cursor-pointer"
+      className="h-full w-full cursor-pointer touch-pan-y"
     >
       <ambientLight intensity={0.4} color="#F5F8FF" />
       <directionalLight position={[5, 5, 5]} intensity={1.6} color="#F5F8FF" />
@@ -102,7 +104,9 @@ export default function Service3DScene({
 
       <Suspense fallback={null}>
         <Float speed={1.2} rotationIntensity={0.08} floatIntensity={0.22}>
-          <ActiveObject key={activeId} activeId={activeId} onInteract={onInteract} />
+          <group scale={isMobile ? 0.84 : 1}>
+            <ActiveObject key={activeId} activeId={activeId} onInteract={onInteract} />
+          </group>
         </Float>
       </Suspense>
     </Canvas>

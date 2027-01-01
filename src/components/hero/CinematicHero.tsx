@@ -133,13 +133,13 @@ export function CinematicHero() {
       />
 
       {/* Content */}
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-6 pb-20 pt-10 md:px-12 lg:px-16">
-        <div className="max-w-3xl">
-          <div className="hero-eyebrow">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-14 pt-60 sm:px-6 sm:pb-20 sm:pt-44 md:px-12 md:pt-16 lg:px-16 lg:pt-10">
+        <div className="max-w-3xl text-center md:text-left">
+          <div className="hero-eyebrow flex justify-center md:justify-start">
             <Eyebrow>Digital &amp; AI Solutions Company</Eyebrow>
           </div>
 
-          <h1 className="font-heading mt-7 text-[clamp(3rem,8vw,7.1rem)] font-medium uppercase leading-[0.92] tracking-[-0.04em] text-[#F5F8FF]">
+          <h1 className="font-heading mt-5 text-[clamp(2.45rem,8vw,7.1rem)] font-medium uppercase leading-[0.92] tracking-[-0.04em] text-[#F5F8FF] sm:mt-7">
             <span className="block overflow-hidden">
               <span className="hero-line-inner block">We build</span>
             </span>
@@ -151,15 +151,15 @@ export function CinematicHero() {
             </span>
           </h1>
 
-          <p className="hero-copy mt-8 max-w-xl text-[16px] leading-[1.72] text-[#F5F8FF]/74 md:text-[18px]">
+          <p className="hero-copy mx-auto mt-6 max-w-xl text-[15px] leading-[1.68] text-[#F5F8FF]/76 sm:mt-8 sm:text-[16px] md:mx-0 md:text-[18px]">
             Engineering premium digital experiences, intelligent automation and
             AI-powered solutions for ambitious businesses.
           </p>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center sm:justify-center sm:gap-4 md:justify-start">
             <Link
               href="/#services"
-              className="hero-cta group inline-flex items-center justify-center gap-3 bg-[#36D6E7] px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-all duration-300 hover:bg-[#F5F8FF]"
+              className="hero-cta group inline-flex min-h-[48px] items-center justify-center gap-3 bg-[#36D6E7] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-all duration-300 hover:bg-[#F5F8FF] sm:px-7 sm:py-4 sm:text-[12px]"
             >
               Explore Our Capabilities
               <ArrowDown className="h-4 w-4 transition-transform duration-300 group-hover:translate-y-0.5" />
@@ -167,7 +167,7 @@ export function CinematicHero() {
 
             <Link
               href="/contact"
-              className="hero-cta group inline-flex items-center justify-center gap-3 border border-[#F5F8FF]/25 bg-[#071A35]/40 px-7 py-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-[#F5F8FF] backdrop-blur-sm transition-all duration-300 hover:border-[#36D6E7] hover:bg-[#36D6E7]/10"
+              className="hero-cta group inline-flex min-h-[48px] items-center justify-center gap-3 border border-[#F5F8FF]/25 bg-[#071A35]/55 px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5F8FF] backdrop-blur-sm transition-all duration-300 hover:border-[#36D6E7] hover:bg-[#36D6E7]/10 sm:px-7 sm:py-4 sm:text-[12px]"
             >
               Start a Project
               <ArrowUpRight className="h-4 w-4 text-[#36D6E7] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -176,7 +176,7 @@ export function CinematicHero() {
         </div>
 
         {/* Bottom cinematic metadata rail */}
-        <div className="hero-meta mt-20 flex flex-col items-start justify-between gap-4 border-t border-[#F5F8FF]/10 pt-6 text-[11px] uppercase tracking-[0.2em] text-[#F5F8FF]/50 sm:flex-row sm:items-center">
+        <div className="hero-meta mt-12 flex flex-col items-center justify-between gap-3 border-t border-[#F5F8FF]/10 pt-5 text-center text-[10px] uppercase tracking-[0.18em] text-[#F5F8FF]/50 sm:mt-16 sm:flex-row sm:items-center sm:pt-6 sm:text-left sm:text-[11px] sm:tracking-[0.2em]">
           <p className="font-display">
             Experiences · Automation · AI Agents · Growth
           </p>

@@ -274,7 +274,51 @@ export function PackagesSection() {
                 </button>
               </div>
 
-              <div className="overflow-x-auto">
+              {/* Mobile stacked card comparison (zero horizontal scrolling) */}
+              <div className="space-y-3 md:hidden">
+                {PACKAGE_COMPARISON.map((row) => {
+                  const tiers: Array<{ label: string; value: boolean | string }> = [
+                    { label: "Presence", value: row.presence },
+                    { label: "Growth", value: row.growth },
+                    { label: "Intelligent", value: row.intelligent },
+                    { label: "Transform", value: row.transformation },
+                  ];
+                  return (
+                    <div
+                      key={row.capability}
+                      className="border border-[#F5F8FF]/12 bg-[#040F20]/55 p-4"
+                    >
+                      <p className="text-[13px] font-medium text-[#F5F8FF]">
+                        {row.capability}
+                      </p>
+                      <div className="mt-3 grid grid-cols-2 gap-2">
+                        {tiers.map((tier) => (
+                          <div
+                            key={tier.label}
+                            className="flex items-center justify-between border border-[#F5F8FF]/8 bg-[#071A35]/70 px-2.5 py-2 text-[11px]"
+                          >
+                            <span className="font-display uppercase tracking-[0.1em] text-[#F5F8FF]/55">
+                              {tier.label}
+                            </span>
+                            {tier.value === true ? (
+                              <Check className="h-3.5 w-3.5 text-[#36D6E7]" />
+                            ) : tier.value === false ? (
+                              <Minus className="h-3.5 w-3.5 text-[#F5F8FF]/25" />
+                            ) : (
+                              <span className="text-[10px] text-[#36D6E7]">
+                                {tier.value}
+                              </span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Desktop / Tablet comparison matrix */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full min-w-[680px] border-collapse text-left text-[13px]">
                   <thead>
                     <tr className="border-b border-[#F5F8FF]/15 text-[11px] uppercase tracking-[0.16em] text-[#36D6E7]">
