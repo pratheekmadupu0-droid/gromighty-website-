@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { SITE } from "@/data/site";
 import { SERVICE_CATEGORIES } from "@/data/services";
-import { GromightyMark } from "@/components/navigation/Navbar";
 
 export function Footer() {
   const [year, setYear] = useState(2027);
@@ -23,11 +23,14 @@ export function Footer() {
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-3">
-              <GromightyMark />
-              <span className="font-display text-[15px] font-semibold tracking-[0.22em] text-[#F5F8FF]">
-                {SITE.name}
-              </span>
+            <Link href="/" className="inline-block">
+              <Image
+                src="/images/gromighty-logo.png"
+                alt="GROMIGHTY — Online Agency Services"
+                width={156}
+                height={184}
+                className="h-auto w-32 object-contain md:w-36"
+              />
             </Link>
             <p className="mt-5 max-w-sm text-[14px] leading-[1.7] text-[#F5F8FF]/58">
               Digital experiences, intelligent business automation, custom CRM,

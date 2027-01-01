@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -9,25 +10,14 @@ import { cn } from "@/lib/cn";
 
 export function GromightyMark({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className={cn("h-7 w-7", className)}
-    >
-      <path
-        d="M16 2L28 9V23L16 30L4 23V9L16 2Z"
-        stroke="#36D6E7"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M16 8L22.5 11.75V19.25L16 23L9.5 19.25V11.75L16 8Z"
-        stroke="#F5F8FF"
-        strokeWidth="1.2"
-        strokeOpacity="0.85"
-      />
-      <circle cx="16" cy="15.5" r="2.2" fill="#36D6E7" />
-    </svg>
+    <Image
+      src="/images/gromighty-mark.png"
+      alt="GROMIGHTY Logo"
+      width={38}
+      height={38}
+      priority
+      className={cn("h-9 w-9 object-contain", className)}
+    />
   );
 }
 
@@ -65,7 +55,7 @@ export function Navbar() {
             className="group inline-flex items-center gap-3 focus-visible:outline-none"
             aria-label="GROMIGHTY Home"
           >
-            <GromightyMark className="transition-transform duration-500 group-hover:rotate-30" />
+            <GromightyMark className="transition-transform duration-300 group-hover:scale-105" />
             <span className="font-display text-[15px] font-semibold tracking-[0.22em] text-[#F5F8FF]">
               {SITE.name}
             </span>

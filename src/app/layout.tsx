@@ -62,6 +62,10 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  icons: {
+    icon: "/images/gromighty-mark.png",
+    apple: "/images/gromighty-mark.png",
+  },
 };
 
 export default function RootLayout({
