@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/data/site";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { CustomCursor } from "@/components/animations/CustomCursor";
+import { Preloader } from "@/components/animations/Preloader";
 import { ScrollProgress } from "@/components/navigation/ScrollProgress";
 
 const spaceGrotesk = Space_Grotesk({
@@ -80,6 +81,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[#071A35] text-[#F5F8FF] antialiased selection:bg-[#36D6E7] selection:text-[#040F20]">
         <SmoothScrollProvider>
+          <Preloader />
           <div className="film-grain" aria-hidden="true" />
           <ScrollProgress />
           <CustomCursor />
