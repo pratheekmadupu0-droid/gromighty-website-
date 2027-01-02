@@ -1,12 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { PORTFOLIO_PROJECTS, type PortfolioProject } from "@/data/projects";
+import {
+  PORTFOLIO_PROJECTS,
+  type PortfolioProject,
+  type ProjectType,
+} from "@/data/projects";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { cn } from "@/lib/cn";
 
 export function ProjectVisual({
   motif,
+  badgeLabel,
 }: {
   motif: PortfolioProject["visualMotif"];
+  badgeLabel?: string;
 }) {
   return (
     <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border border-[#F5F8FF]/12 bg-[#040F20]">
@@ -52,13 +62,27 @@ export function ProjectVisual({
       )}
 
       <span className="absolute left-4 top-4 border border-[#36D6E7]/35 bg-[#040F20]/85 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-[#36D6E7]">
-        Placeholder Preview
+        {badgeLabel || "Blueprint"}
       </span>
     </div>
   );
 }
 
+const FILTERS: Array<{ id: "all" | ProjectType; label: string }> = [
+  { id: "all", label: "All Showcases" },
+  { id: "client", label: "Client Projects" },
+  { id: "internal_demo", label: "Internal Demos" },
+  { id: "concept", label: "Concept Architectures" },
+];
+
 export function SelectedWork() {
+  const [filter, setFilter] = useState<"all" | ProjectType>("all");
+
+  const filtered =
+    filter === "all"
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter((project) => project.type === filter);
+
   return (
     <section
       id="work"
@@ -67,51 +91,105 @@ export function SelectedWork() {
       <div className="mx-auto max-w-[1440px] px-6 md:px-12 lg:px-16">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeader
-            eyebrow="07 — Selected Projects"
-            title="Case study architecture."
-            description="We never publish invented clients, testimonials, or fabricated results. These structured portfolio slots are ready to be populated with real GROMIGHTY engagements as they launch."
+            eyebrow="07 — Architecture & Demos"
+            title="Transparent distinction. Zero fabricated work."
+            description="We clearly separate completed client projects, internal product demonstrations, and concept architectures — never presenting placeholder concepts as finished client case studies."
           />
           <Link
             href="/work"
             className="inline-flex shrink-0 items-center gap-2 border-b border-[#36D6E7] pb-1.5 text-[12px] font-medium uppercase tracking-[0.16em] text-[#F5F8FF] transition-colors hover:text-[#36D6E7]"
           >
-            View Portfolio Index
+            View Showcase Index
             <ArrowUpRight className="h-4 w-4 text-[#36D6E7]" />
           </Link>
         </div>
 
-        <div className="mt-16 grid gap-10 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
-          {PORTFOLIO_PROJECTS.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              className="group block"
-            >
-              <ProjectVisual motif={project.visualMotif} />
-              <div className="mt-6 flex items-start justify-between gap-6 border-b border-[#F5F8FF]/10 pb-6">
-                <div>
-                  <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.16em]">
-                    <span className="font-display text-[#36D6E7]">
-                      {project.index}
-                    </span>
-                    <span className="text-[#F5F8FF]/45">·</span>
-                    <span className="text-[#F5F8FF]/62">{project.sector}</span>
-                  </div>
-                  <h3 className="font-heading mt-3 text-2xl font-medium tracking-[-0.02em] text-[#F5F8FF] transition-colors group-hover:text-[#36D6E7]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2.5 text-[14px] leading-[1.68] text-[#F5F8FF]/60">
-                    {project.summary}
-                  </p>
-                  <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[#F5F8FF]/40">
-                    {project.statusLabel}
-                  </p>
-                </div>
-                <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#F5F8FF]/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#36D6E7]" />
-              </div>
-            </Link>
-          ))}
+        {/* Category distinction filter */}
+        <div className="mt-10 flex flex-wrap gap-2">
+          {FILTERS.map((item) => {
+            const active = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setFilter(item.id)}
+                className={cn(
+                  "min-h-[40px] border px-4 py-2 text-[11px] font-medium uppercase tracking-[0.15em] transition-colors",
+                  active
+                    ? "border-[#36D6E7] bg-[#36D6E7] text-[#040F20]"
+                    : "border-[#F5F8FF]/14 bg-[#071A35]/40 text-[#F5F8FF]/68 hover:border-[#36D6E7]/50 hover:text-[#F5F8FF]"
+                )}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </div>
+
+        {filtered.length === 0 ? (
+          <div className="mt-12 border border-[#F5F8FF]/12 bg-[#071A35]/45 p-10 text-center md:p-14">
+            <p className="font-display text-[11px] uppercase tracking-[0.2em] text-[#36D6E7]">
+              Completed Client Projects
+            </p>
+            <h3 className="font-heading mt-3 text-2xl font-medium text-[#F5F8FF]">
+              Public client case studies coming soon.
+            </h3>
+            <p className="mx-auto mt-3 max-w-xl text-[14px] leading-[1.7] text-[#F5F8FF]/64">
+              GROMIGHTY only publishes verified client engagements with written
+              permission and authentic screenshots. In the meantime, explore our
+              internal demos and concept architectures or request a private
+              walkthrough.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex items-center gap-2 bg-[#36D6E7] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] hover:bg-[#F5F8FF]"
+            >
+              Request a Walkthrough
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-14 grid gap-10 md:grid-cols-2 md:gap-x-10 md:gap-y-14">
+            {filtered.map((project) => (
+              <Link
+                key={project.slug}
+                href={`/work/${project.slug}`}
+                className="group block"
+              >
+                <ProjectVisual
+                  motif={project.visualMotif}
+                  badgeLabel={project.typeLabel}
+                />
+                <div className="mt-6 flex items-start justify-between gap-6 border-b border-[#F5F8FF]/10 pb-6">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.16em]">
+                      <span className="font-display text-[#36D6E7]">
+                        {project.index}
+                      </span>
+                      <span className="text-[#F5F8FF]/45">·</span>
+                      <span className="text-[#F5F8FF]/62">{project.sector}</span>
+                      <span className="text-[#F5F8FF]/45">·</span>
+                      <span className="text-[#36D6E7]/85">
+                        {project.typeLabel}
+                      </span>
+                    </div>
+                    <h3 className="font-heading mt-3 text-2xl font-medium tracking-[-0.02em] text-[#F5F8FF] transition-colors group-hover:text-[#36D6E7]">
+                      {project.title}
+                    </h3>
+                    <p className="mt-2.5 text-[14px] leading-[1.68] text-[#F5F8FF]/60">
+                      {project.summary}
+                    </p>
+                    <p className="mt-3 text-[11px] uppercase tracking-[0.14em] text-[#F5F8FF]/40">
+                      {project.statusLabel}
+                    </p>
+                  </div>
+                  <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[#F5F8FF]/40 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#36D6E7]" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

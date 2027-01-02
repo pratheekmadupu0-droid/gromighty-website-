@@ -51,10 +51,9 @@ function ConstellationScene({
       coreRef.current.rotation.x = Math.sin(t * 0.35) * 0.18;
     }
 
-    const activeId = hoveredId || selectedId;
-    const focusPos = nodePositions[activeId];
-    const targetX = (focusPos ? focusPos[0] * 0.22 : 0) + pointer.x * 0.4;
-    const targetY = (focusPos ? focusPos[1] * 0.28 : 0.4) + pointer.y * 0.28 + 0.5;
+    const focusPos = nodePositions[hoveredId || selectedId];
+    const targetX = (focusPos ? focusPos[0] * 0.22 : 0) + pointer.x * 0.35;
+    const targetY = (focusPos ? focusPos[1] * 0.28 : 0.4) + pointer.y * 0.22 + 0.5;
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, targetX, dt * 2.4);
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, targetY, dt * 2.4);
     camera.lookAt(0, 0, 0);
@@ -101,14 +100,23 @@ function ConstellationScene({
                 e.stopPropagation();
                 onHover(item.id);
               }}
-              onPointerOut={() => onHover(null)}
+              onPointerOut={(e) => {
+                e.stopPropagation();
+                onHover(null);
+              }}
               onClick={(e) => {
                 e.stopPropagation();
                 onSelect(item.id);
+                onHover(null);
               }}
             >
+              {/* Generous invisible hit sphere for accurate clicking */}
+              <mesh visible={false}>
+                <sphereGeometry args={[0.48, 8, 8]} />
+                <meshBasicMaterial transparent opacity={0} />
+              </mesh>
               <mesh>
-                <octahedronGeometry args={[isActive ? 0.28 : 0.2, 0]} />
+                <octahedronGeometry args={[isActive ? 0.3 : 0.21, 0]} />
                 <meshStandardMaterial
                   color={isActive ? "#36D6E7" : "#0B2347"}
                   emissive="#36D6E7"
@@ -154,9 +162,14 @@ export function CapabilityConstellation() {
     return () => observer.disconnect();
   }, []);
 
-  const focused: Service3DItem =
-    SERVICE_3D_ITEMS.find((item) => item.id === (hoveredId || selectedId)) ??
+  // Detail panel always stays locked to selectedId so stray mouseovers never hijack it
+  const selectedItem: Service3DItem =
+    SERVICE_3D_ITEMS.find((item) => item.id === selectedId) ??
     SERVICE_3D_ITEMS[0];
+  const hoveredItem: Service3DItem | null =
+    hoveredId && hoveredId !== selectedId
+      ? (SERVICE_3D_ITEMS.find((item) => item.id === hoveredId) ?? null)
+      : null;
 
   return (
     <section
@@ -201,8 +214,15 @@ export function CapabilityConstellation() {
               </div>
             )}
 
-            <div className="pointer-events-none absolute left-4 top-4 border border-[#36D6E7]/35 bg-[#040F20]/82 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-[#36D6E7]">
-              Core Node · GROMIGHTY
+            <div className="pointer-events-none absolute left-4 top-4 flex flex-wrap items-center gap-2">
+              <span className="border border-[#36D6E7]/35 bg-[#040F20]/82 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.18em] text-[#36D6E7]">
+                Core Node · GROMIGHTY
+              </span>
+              {hoveredItem && (
+                <span className="border border-[#F5F8FF]/20 bg-[#071A35]/90 px-3 py-1.5 font-display text-[10px] uppercase tracking-[0.16em] text-[#F5F8FF]/85">
+                  Hovering: {hoveredItem.index} {hoveredItem.shortLabel}
+                </span>
+              )}
             </div>
           </div>
 
@@ -210,25 +230,27 @@ export function CapabilityConstellation() {
           <div className="flex flex-col justify-between border border-[#F5F8FF]/12 bg-[#040F20]/65 p-7 md:p-8 lg:col-span-4">
             <div>
               <span className="font-display text-[11px] uppercase tracking-[0.2em] text-[#36D6E7]">
-                Node {focused.index} · {focused.category}
+                Node {selectedItem.index} · {selectedItem.category}
               </span>
               <h3 className="font-heading mt-3 text-2xl font-medium tracking-[-0.02em] text-[#F5F8FF]">
-                {focused.title}
+                {selectedItem.title}
               </h3>
               <p className="mt-3 text-[14px] leading-[1.68] text-[#F5F8FF]/68">
-                {focused.description}
+                {selectedItem.description}
               </p>
 
               <div className="mt-6 grid grid-cols-2 gap-2 border-t border-[#F5F8FF]/10 pt-5 min-[420px]:grid-cols-3">
                 {SERVICE_3D_ITEMS.map((item) => {
-                  const active = item.id === focused.id;
+                  const active = item.id === selectedItem.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      onClick={() => setSelectedId(item.id)}
-                      onMouseEnter={() => setHoveredId(item.id)}
-                      onMouseLeave={() => setHoveredId(null)}
+                      aria-pressed={active}
+                      onClick={() => {
+                        setSelectedId(item.id);
+                        setHoveredId(null);
+                      }}
                       className={cn(
                         "min-h-[42px] border px-2.5 py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors",
                         active
@@ -243,13 +265,21 @@ export function CapabilityConstellation() {
               </div>
             </div>
 
-            <Link
-              href={`/services/${focused.routeSlug}`}
-              className="mt-7 inline-flex items-center justify-center gap-2 bg-[#36D6E7] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-colors hover:bg-[#F5F8FF]"
-            >
-              Explore {focused.shortLabel}
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
+            <div className="mt-7 flex flex-col gap-2.5">
+              <Link
+                href={`/contact?service=${encodeURIComponent(selectedItem.ctaService)}`}
+                className="inline-flex items-center justify-center gap-2 bg-[#36D6E7] px-5 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-colors hover:bg-[#F5F8FF]"
+              >
+                Enquire: {selectedItem.shortLabel}
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href={`/services/${selectedItem.routeSlug}`}
+                className="inline-flex items-center justify-center border border-[#F5F8FF]/18 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#F5F8FF]/85 transition-colors hover:border-[#36D6E7] hover:text-[#36D6E7]"
+              >
+                View Category Details
+              </Link>
+            </div>
           </div>
         </div>
       </div>

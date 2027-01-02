@@ -61,7 +61,10 @@ export default async function WorkDetailPage({
           </div>
 
           <div className="mt-12">
-            <ProjectVisual motif={project.visualMotif} />
+            <ProjectVisual
+              motif={project.visualMotif}
+              badgeLabel={project.typeLabel}
+            />
           </div>
 
           <div className="mt-14 grid gap-12 border-t border-[#F5F8FF]/12 pt-12 lg:grid-cols-12">

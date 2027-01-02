@@ -8,16 +8,13 @@ import { cn } from "@/lib/cn";
 
 interface EnquiryFormProps {
   defaultService?: string;
+  defaultServices?: string[];
   defaultPackage?: string;
 }
 
-const QUICK_SERVICE_OPTIONS = SERVICE_CATEGORIES.flatMap((cat) => [
-  cat.title,
-  ...cat.services.slice(0, 2).map((s) => s.title),
-]);
-
 export function EnquiryForm({
   defaultService,
+  defaultServices,
   defaultPackage,
 }: EnquiryFormProps) {
   const [fullName, setFullName] = useState("");
@@ -25,9 +22,11 @@ export function EnquiryForm({
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [industry, setIndustry] = useState(SITE.industries[0]);
-  const [services, setServices] = useState<string[]>(
-    defaultService ? [defaultService] : []
-  );
+  const [services, setServices] = useState<string[]>(() => {
+    if (defaultServices && defaultServices.length > 0) return defaultServices;
+    if (defaultService) return [defaultService];
+    return [];
+  });
   const [projectScope, setProjectScope] = useState(
     defaultPackage ? `Package: ${defaultPackage}` : SITE.scopeOptions[0]
   );
@@ -258,29 +257,46 @@ export function EnquiryForm({
       </div>
 
       <div>
-        <span className="mb-3 block text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F8FF]/70">
-          Services Required (Select all that apply) *
-        </span>
-        <div className="flex flex-wrap gap-2">
-          {QUICK_SERVICE_OPTIONS.map((service) => {
-            const active = services.includes(service);
-            return (
-              <button
-                key={service}
-                type="button"
-                onClick={() => toggleService(service)}
-                aria-pressed={active}
-                className={cn(
-                  "min-h-[40px] border px-3.5 py-2 text-[12px] transition-all duration-200",
-                  active
-                    ? "border-[#36D6E7] bg-[#36D6E7]/15 text-[#F5F8FF]"
-                    : "border-[#F5F8FF]/14 bg-transparent text-[#F5F8FF]/62 hover:border-[#F5F8FF]/32 hover:text-[#F5F8FF]"
-                )}
-              >
-                {service}
-              </button>
-            );
-          })}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span className="block text-[11px] font-medium uppercase tracking-[0.16em] text-[#F5F8FF]/70">
+            Services Required (Select all that apply) *
+          </span>
+          {services.length > 0 && (
+            <span className="font-display text-[10px] uppercase tracking-[0.16em] text-[#36D6E7]">
+              {services.length} selected
+            </span>
+          )}
+        </div>
+
+        <div className="space-y-4 border border-[#F5F8FF]/10 bg-[#040F20]/40 p-4">
+          {SERVICE_CATEGORIES.map((category) => (
+            <div key={category.slug}>
+              <p className="font-display mb-2 text-[10px] uppercase tracking-[0.18em] text-[#36D6E7]/85">
+                {category.number} — {category.title}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {category.services.map((service) => {
+                  const active = services.includes(service.title);
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      onClick={() => toggleService(service.title)}
+                      aria-pressed={active}
+                      className={cn(
+                        "min-h-[38px] border px-3 py-1.5 text-left text-[12px] transition-all duration-200",
+                        active
+                          ? "border-[#36D6E7] bg-[#36D6E7]/15 text-[#F5F8FF]"
+                          : "border-[#F5F8FF]/14 bg-transparent text-[#F5F8FF]/62 hover:border-[#F5F8FF]/32 hover:text-[#F5F8FF]"
+                      )}
+                    >
+                      {service.title}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 

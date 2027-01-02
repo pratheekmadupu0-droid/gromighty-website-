@@ -1,6 +1,10 @@
+export type ProjectType = "client" | "internal_demo" | "concept";
+
 export interface PortfolioProject {
   slug: string;
   index: string;
+  type: ProjectType;
+  typeLabel: string;
   title: string;
   sector: string;
   category: string;
@@ -16,14 +20,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "real-estate-digital-ecosystem",
     index: "01",
+    type: "concept",
+    typeLabel: "Concept Architecture",
     title: "Real Estate Digital Flagship & Lead Pipeline",
     sector: "Real Estate",
     category: "Digital Experiences · CRM · Automation",
-    statusLabel: "Portfolio Placeholder — Awaiting Case Study Assets",
+    statusLabel: "Concept Blueprint — Not a Completed Client Engagement",
     summary:
-      "Structured slot reserved for a property discovery website connected with enquiry capture, CRM routing, and automated follow-up workflows.",
+      "Reference architecture showing how a property discovery platform connects enquiry capture, CRM routing, and automated follow-up workflows.",
     overview:
-      "This case study template demonstrates how GROMIGHTY documents real estate digital engagements once approved client imagery, scope details, and verified outcomes are provided. No client data or performance metrics are displayed here.",
+      "This concept study illustrates GROMIGHTY's recommended system design for real estate organisations. It is clearly marked as a concept blueprint and does not represent a completed client engagement or fabricated performance results.",
     scopePlanned: [
       "Architectural flagship web experience with responsive property presentation",
       "Structured enquiry forms connected directly to CRM pipeline stages",
@@ -40,14 +46,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "clinic-patient-ai-workflow",
     index: "02",
+    type: "internal_demo",
+    typeLabel: "Internal Product Demo",
     title: "Clinic Appointment & AI Communication Flow",
     sector: "Clinics & Healthcare",
     category: "AI Voice · Conversational AI · Automation",
-    statusLabel: "Portfolio Placeholder — Awaiting Case Study Assets",
+    statusLabel: "Internal Workflow Demonstration — Interactive Blueprint",
     summary:
-      "Structured slot reserved for an inbound enquiry handling, appointment coordination, and patient reminder ecosystem.",
+      "Internal reference workflow demonstrating inbound enquiry handling, appointment coordination, and consent-aware reminder automation.",
     overview:
-      "This placeholder outlines how healthcare communication architecture will be presented once client permissions and real assets are finalised. No fabricated results or patient statistics are included.",
+      "Built as an internal communication blueprint demonstrating how healthcare clinics can structure inbound AI call triage, WhatsApp coordination, and human escalation. No real patient data or fabricated metrics are displayed.",
     scopePlanned: [
       "Inbound AI calling workflow for common questions and callback capture",
       "WhatsApp and web conversational support with staff escalation",
@@ -64,14 +72,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "ecommerce-experience-architecture",
     index: "03",
+    type: "concept",
+    typeLabel: "Concept Architecture",
     title: "Modern Commerce Platform & Retention System",
     sector: "Ecommerce",
     category: "Ecommerce · UI/UX · Technical SEO",
-    statusLabel: "Portfolio Placeholder — Awaiting Case Study Assets",
+    statusLabel: "Concept Blueprint — Not a Completed Client Engagement",
     summary:
-      "Structured slot reserved for a high-speed storefront paired with clean technical SEO foundations and post-order automation.",
+      "Reference commerce architecture pairing a high-speed storefront with structured technical SEO foundations and post-order automation.",
     overview:
-      "Prepared as a showcase slot for an ecommerce build. Replace this text and visual frame with authentic screenshots, architecture highlights, and verified client feedback when available.",
+      "Prepared as a transparent concept blueprint to show how GROMIGHTY structures modern storefronts. Real client screenshots and approved case studies can be added under the Client Projects category when ready.",
     scopePlanned: [
       "Performance-focused storefront design with mobile-first navigation",
       "Clean product taxonomy, metadata, and technical SEO implementation",
@@ -88,14 +98,16 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     slug: "education-institution-portal",
     index: "04",
+    type: "internal_demo",
+    typeLabel: "Internal Product Demo",
     title: "Educational Institution Portal & Admissions CRM",
     sector: "Educational Institutions",
     category: "Web App · CRM · Digital Growth",
-    statusLabel: "Portfolio Placeholder — Awaiting Case Study Assets",
+    statusLabel: "Internal Workflow Demonstration — Interactive Blueprint",
     summary:
-      "Structured slot reserved for an institutional web platform connecting prospective student enquiries, CRM tracking, and local visibility.",
+      "Reference admissions portal connecting prospective student enquiries, structured CRM tracking, and accurate local search presence.",
     overview:
-      "A clean placeholder case study ready for final institution details and approved photography. GROMIGHTY never publishes invented testimonials or unverified metrics.",
+      "An internal demonstration blueprint outlining how educational institutions can organise program discovery and admissions enquiries without fabricated statistics or invented testimonials.",
     scopePlanned: [
       "Clear program discovery website with accessible navigation",
       "Admissions enquiry capture integrated with structured CRM stages",

@@ -109,20 +109,15 @@ export function PackagesSection() {
                 </p>
 
                 <ul className="mt-7 space-y-2.5 border-t border-[#F5F8FF]/10 pt-6">
-                  {pkg.features.slice(0, 6).map((feature) => (
+                  {pkg.features.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-3 text-[14px] text-[#F5F8FF]/82"
+                      className="flex items-start gap-3 text-[14px] text-[#F5F8FF]/84"
                     >
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#36D6E7]" />
                       <span>{feature}</span>
                     </li>
                   ))}
-                  {pkg.features.length > 6 && (
-                    <li className="pl-7 text-[12px] uppercase tracking-[0.14em] text-[#F5F8FF]/50">
-                      + {pkg.features.length - 6} additional capabilities
-                    </li>
-                  )}
                 </ul>
               </div>
 

@@ -33,43 +33,57 @@ export default function Website3DObject({ onInteract }: ServiceObjectProps) {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.getElapsedTime();
     if (groupRef.current) {
+      const targetRotY =
+        pointer.x * 0.42 +
+        (layerMode === 1 ? -0.44 : layerMode === 2 ? 0.24 : 0) +
+        Math.sin(t * 0.35) * 0.06;
+      const targetRotX =
+        -pointer.y * 0.25 + (layerMode === 1 ? 0.16 : 0) + (hovered ? 0.04 : 0);
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,
-        pointer.x * 0.42 + Math.sin(t * 0.35) * 0.08,
-        dt * 4
+        targetRotY,
+        dt * 4.5
       );
       groupRef.current.rotation.x = THREE.MathUtils.lerp(
         groupRef.current.rotation.x,
-        -pointer.y * 0.25 + (hovered ? 0.06 : 0),
-        dt * 4
+        targetRotX,
+        dt * 4.5
       );
     }
-    const spread = layerMode === 1 ? 0.52 : layerMode === 2 ? 0.28 : 0.2;
+
+    // Dramatic exploded layer offsets so each click visibly separates the 3D interface
+    const heroZ = layerMode === 1 ? 0.68 : layerMode === 2 ? 0.16 : 0.22;
+    const gridZ = layerMode === 1 ? 1.24 : layerMode === 2 ? 0.12 : 0.36;
     if (layer1Ref.current) {
       layer1Ref.current.position.z = THREE.MathUtils.lerp(
         layer1Ref.current.position.z,
-        spread,
-        dt * 5
+        heroZ,
+        dt * 5.5
       );
     }
     if (layer2Ref.current) {
       layer2Ref.current.position.z = THREE.MathUtils.lerp(
         layer2Ref.current.position.z,
-        spread * 1.9,
-        dt * 5
+        gridZ,
+        dt * 5.5
       );
     }
     if (mobileRef.current) {
-      mobileRef.current.position.y = Math.sin(t * 1.2) * 0.08 - 0.18;
+      mobileRef.current.position.y = Math.sin(t * 1.2) * 0.08 - (layerMode === 2 ? 0.02 : 0.18);
       mobileRef.current.position.x = THREE.MathUtils.lerp(
         mobileRef.current.position.x,
-        layerMode === 2 ? 1.35 : 1.75,
+        layerMode === 2 ? 0.55 : 1.75,
+        dt * 5
+      );
+      mobileRef.current.position.z = THREE.MathUtils.lerp(
+        mobileRef.current.position.z,
+        layerMode === 2 ? 1.18 : 0.52,
         dt * 5
       );
       mobileRef.current.scale.setScalar(
         THREE.MathUtils.lerp(
           mobileRef.current.scale.x,
-          layerMode === 2 ? 1.16 : 0.96,
+          layerMode === 2 ? 1.32 : 0.96,
           dt * 5
         )
       );
@@ -147,14 +161,17 @@ export default function Website3DObject({ onInteract }: ServiceObjectProps) {
 
       {/* 3 mini UI blocks across bottom row */}
       {[-0.92, 0, 0.92].map((x) => (
-        <mesh key={x} position={[x, -0.45, layerMode === 1 ? 1.05 : 0.42]}>
+        <mesh
+          key={x}
+          position={[x, -0.45, layerMode === 1 ? 1.48 : layerMode === 2 ? 0.18 : 0.42]}
+        >
           <boxGeometry args={[0.72, 0.34, 0.025]} />
           <meshStandardMaterial
             color="#36D6E7"
             emissive="#36D6E7"
-            emissiveIntensity={0.45}
+            emissiveIntensity={layerMode === 1 ? 0.85 : 0.45}
             transparent
-            opacity={0.75}
+            opacity={layerMode === 1 ? 0.95 : 0.72}
           />
         </mesh>
       ))}

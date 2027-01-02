@@ -13,12 +13,21 @@ export const metadata: Metadata = {
 async function ContactContent({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string; package?: string }>;
+  searchParams: Promise<{ service?: string; services?: string; package?: string }>;
 }) {
   const params = await searchParams;
+  const parsedServices = params.services
+    ? params.services
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : params.service
+      ? [params.service]
+      : undefined;
+
   return (
     <ContactSection
-      defaultService={params.service}
+      defaultServices={parsedServices}
       defaultPackage={params.package}
     />
   );
@@ -27,7 +36,7 @@ async function ContactContent({
 export default function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string; package?: string }>;
+  searchParams: Promise<{ service?: string; services?: string; package?: string }>;
 }) {
   return (
     <>

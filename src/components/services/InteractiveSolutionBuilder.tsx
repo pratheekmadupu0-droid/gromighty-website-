@@ -176,9 +176,11 @@ export function InteractiveSolutionBuilder() {
   const selectedOptions = BUILDER_OPTIONS.filter((o) =>
     selectedIds.includes(o.id)
   );
-  const queryService =
+  const queryServices =
     selectedOptions.length > 0
-      ? encodeURIComponent(selectedOptions[0].serviceParam)
+      ? selectedOptions
+          .map((o) => encodeURIComponent(o.serviceParam))
+          .join(",")
       : "";
 
   return (
@@ -252,7 +254,7 @@ export function InteractiveSolutionBuilder() {
                   : `Connected modules: ${selectedOptions.map((o) => o.label).join(" → ")}. All integrations and deliverables depend on your agreed project scope.`}
               </p>
               <Link
-                href={queryService ? `/contact?service=${queryService}` : "/contact"}
+                href={queryServices ? `/contact?services=${queryServices}` : "/contact"}
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#36D6E7] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-colors hover:bg-[#F5F8FF]"
               >
                 Request a Custom Proposal

@@ -5,13 +5,21 @@ import { EnquiryForm } from "./EnquiryForm";
 
 interface ContactSectionProps {
   defaultService?: string;
+  defaultServices?: string[];
   defaultPackage?: string;
 }
 
 export function ContactSection({
   defaultService,
+  defaultServices,
   defaultPackage,
 }: ContactSectionProps) {
+  const initialServices =
+    defaultServices && defaultServices.length > 0
+      ? defaultServices
+      : defaultService
+        ? [defaultService]
+        : undefined;
   return (
     <section
       id="contact"
@@ -80,7 +88,7 @@ export function ContactSection({
 
           <div className="border border-[#F5F8FF]/12 bg-[#040F20]/45 p-7 md:p-10 lg:col-span-7">
             <EnquiryForm
-              defaultService={defaultService}
+              defaultServices={initialServices}
               defaultPackage={defaultPackage}
             />
           </div>

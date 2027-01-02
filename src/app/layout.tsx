@@ -74,12 +74,26 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    logo: `${SITE.url}/images/gromighty-mark.png`,
+    email: SITE.contact.email,
+  };
+
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${sora.variable} ${inter.variable}`}
     >
       <body className="min-h-screen bg-[#071A35] text-[#F5F8FF] antialiased selection:bg-[#36D6E7] selection:text-[#040F20]">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <SmoothScrollProvider>
           <Preloader />
           <div className="film-grain" aria-hidden="true" />
