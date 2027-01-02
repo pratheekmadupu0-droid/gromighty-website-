@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, Float, Lightformer } from "@react-three/drei";
 import type { Service3DId } from "@/data/services3d";
+import { SceneErrorBoundary } from "../SceneErrorBoundary";
 import Website3DObject from "./Website3DObject";
 import Automation3DObject from "./Automation3DObject";
 import AIAgent3DObject from "./AIAgent3DObject";
@@ -57,17 +58,23 @@ export default function Service3DScene({
   onInteract,
 }: Service3DSceneProps) {
   return (
-    <Canvas
-      frameloop={isActive ? "always" : "never"}
-      dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-      camera={{ position: [0, 0.2, isMobile ? 6.4 : 5.4], fov: 40 }}
-      gl={{
-        antialias: !isMobile,
-        alpha: true,
-        powerPreference: "high-performance",
-      }}
-      className="h-full w-full cursor-pointer touch-pan-y"
-    >
+    <SceneErrorBoundary>
+      <Canvas
+        frameloop={isActive ? "always" : "never"}
+        dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+        camera={{ position: [0, 0.2, isMobile ? 6.4 : 5.4], fov: 40 }}
+        gl={{
+          antialias: !isMobile,
+          alpha: true,
+          powerPreference: "high-performance",
+        }}
+        onCreated={({ gl }) => {
+          gl.domElement.addEventListener("webglcontextlost", (event) => {
+            event.preventDefault();
+          });
+        }}
+        className="h-full w-full cursor-pointer touch-pan-y"
+      >
       <ambientLight intensity={0.4} color="#F5F8FF" />
       <directionalLight position={[5, 5, 5]} intensity={1.6} color="#F5F8FF" />
       <pointLight
@@ -110,5 +117,6 @@ export default function Service3DScene({
         </Float>
       </Suspense>
     </Canvas>
+    </SceneErrorBoundary>
   );
 }

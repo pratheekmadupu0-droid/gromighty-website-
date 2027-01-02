@@ -79,10 +79,10 @@ export function ContactSection({
             </div>
 
             <p className="mt-6 text-[12px] leading-[1.6] text-[#F5F8FF]/45">
-              Note: Replace placeholder email and WhatsApp values in{" "}
-              <code className="text-[#36D6E7]/85">src/data/site.ts</code> and
-              configure <code className="text-[#36D6E7]/85">RESEND_API_KEY</code>{" "}
-              before production launch.
+              Direct WhatsApp: <span className="text-[#36D6E7]/85">{SITE.contact.phoneDisplay}</span>.
+              To enable automated email delivery from the form, set{" "}
+              <code className="text-[#36D6E7]/85">RESEND_API_KEY</code> in your
+              environment configuration.
             </p>
           </div>
 

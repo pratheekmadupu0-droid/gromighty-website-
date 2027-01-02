@@ -9,10 +9,10 @@ export const SITE = {
   // Replace with official GROMIGHTY contact channels before launch
   contact: {
     email: "hello@gromighty.com",
-    phoneDisplay: "+91 00000 00000 (Configure)",
-    whatsappNumber: "910000000000",
+    phoneDisplay: "+91 70752 09102",
+    whatsappNumber: "917075209102",
     whatsappUrl:
-      "https://wa.me/910000000000?text=Hello%20GROMIGHTY%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+      "https://wa.me/917075209102?text=Hello%20GROMIGHTY%2C%20I%20would%20like%20to%20discuss%20a%20project.",
     location: "India · Serving Global Clients",
     availability: "Accepting New Engagements",
   },

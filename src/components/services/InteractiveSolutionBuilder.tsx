@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import * as THREE from "three";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
+import { SceneErrorBoundary } from "@/components/three/SceneErrorBoundary";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/cn";
@@ -173,15 +174,19 @@ export function InteractiveSolutionBuilder() {
     );
   };
 
-  const selectedOptions = BUILDER_OPTIONS.filter((o) =>
-    selectedIds.includes(o.id)
+  const selectedOptions = useMemo(
+    () => BUILDER_OPTIONS.filter((o) => selectedIds.includes(o.id)),
+    [selectedIds]
   );
-  const queryServices =
-    selectedOptions.length > 0
-      ? selectedOptions
-          .map((o) => encodeURIComponent(o.serviceParam))
-          .join(",")
-      : "";
+  const queryServices = useMemo(
+    () =>
+      selectedOptions.length > 0
+        ? selectedOptions
+            .map((o) => encodeURIComponent(o.serviceParam))
+            .join(",")
+        : "",
+    [selectedOptions]
+  );
 
   return (
     <section
@@ -245,14 +250,43 @@ export function InteractiveSolutionBuilder() {
             </div>
 
             <div className="mt-8 border border-[#F5F8FF]/12 bg-[#071A35]/55 p-6">
-              <p className="font-display text-[10px] uppercase tracking-[0.2em] text-[#36D6E7]">
-                Ecosystem Summary
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-display text-[10px] uppercase tracking-[0.2em] text-[#36D6E7]">
+                  Ecosystem Summary
+                </p>
+                <span className="font-display text-[10px] uppercase tracking-[0.16em] text-[#F5F8FF]/60">
+                  {selectedOptions.length}{" "}
+                  {selectedOptions.length === 1 ? "service" : "services"} selected
+                </span>
+              </div>
+
+              {selectedOptions.length === 0 ? (
+                <p className="mt-3 text-[13px] leading-[1.65] text-[#F5F8FF]/62">
+                  Select at least one capability above to visualise how GROMIGHTY
+                  connects your stack.
+                </p>
+              ) : (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {selectedOptions.map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => toggle(opt.id)}
+                      aria-label={`Remove ${opt.label}`}
+                      className="inline-flex items-center gap-1.5 border border-[#36D6E7]/50 bg-[#36D6E7]/12 px-2.5 py-1.5 text-[11px] font-medium text-[#F5F8FF] transition-colors hover:border-[#36D6E7] hover:bg-[#36D6E7]/22"
+                    >
+                      <span>{opt.label}</span>
+                      <X className="h-3 w-3 text-[#36D6E7]" />
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              <p className="mt-3 text-[12px] leading-[1.55] text-[#F5F8FF]/52">
+                All integrations and deliverables depend on your agreed project
+                scope.
               </p>
-              <p className="mt-2 text-[14px] leading-[1.65] text-[#F5F8FF]/78">
-                {selectedOptions.length === 0
-                  ? "Select at least one capability to visualise how GROMIGHTY connects your stack."
-                  : `Connected modules: ${selectedOptions.map((o) => o.label).join(" → ")}. All integrations and deliverables depend on your agreed project scope.`}
-              </p>
+
               <Link
                 href={queryServices ? `/contact?services=${queryServices}` : "/contact"}
                 className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#36D6E7] px-6 py-3.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#040F20] transition-colors hover:bg-[#F5F8FF]"
@@ -274,17 +308,19 @@ export function InteractiveSolutionBuilder() {
               className="cyan-radial-glow pointer-events-none absolute inset-0 m-auto h-[420px] w-[420px] opacity-65"
             />
             {!reduced ? (
-              <Canvas
-                frameloop={isVisible ? "always" : "never"}
-                dpr={isMobile ? [1, 1.25] : [1, 1.75]}
-                camera={{ position: [0, 0, isMobile ? 7.2 : 6.1], fov: 44 }}
-                className="h-full w-full touch-pan-y"
-              >
-                <ambientLight intensity={0.45} color="#F5F8FF" />
-                <pointLight position={[3, 3, 4]} intensity={5} color="#36D6E7" />
-                <pointLight position={[-3, -2, 2]} intensity={2.5} color="#F5F8FF" />
-                <EcosystemScene selectedIds={selectedIds} />
-              </Canvas>
+              <SceneErrorBoundary>
+                <Canvas
+                  frameloop={isVisible ? "always" : "never"}
+                  dpr={isMobile ? [1, 1.25] : [1, 1.75]}
+                  camera={{ position: [0, 0, isMobile ? 7.2 : 6.1], fov: 44 }}
+                  className="h-full w-full touch-pan-y"
+                >
+                  <ambientLight intensity={0.45} color="#F5F8FF" />
+                  <pointLight position={[3, 3, 4]} intensity={5} color="#36D6E7" />
+                  <pointLight position={[-3, -2, 2]} intensity={2.5} color="#F5F8FF" />
+                  <EcosystemScene selectedIds={selectedIds} />
+                </Canvas>
+              </SceneErrorBoundary>
             ) : (
               <div className="flex h-full items-center justify-center p-8 text-center text-sm text-[#F5F8FF]/60">
                 3D ecosystem preview paused for Reduced Motion.
